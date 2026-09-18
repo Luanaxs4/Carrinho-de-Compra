@@ -14,17 +14,21 @@ public class Carrinho {
             System.out.println((i+1)+"   "+listaItens.get(i).mostrar());
         }
     }
-    
-    public double obterValorDesconto(){
-
-    }
 
     public double obterSubtotal(){
-
+        double total;
+        for(int i = 0;i<listaItens.size();i++){
+            total += listaItens.obterSubtotal();
+        }
+        return total;
+    }
+    
+    public double obterValorDesconto(){
+        return obterSubtotal()*(porcentagemDesconto/100);
     }
 
     public double obterTotal(){
-
+        return obterSubtotal()-obterValorDesconto();
     }
 
 
