@@ -30,7 +30,7 @@ public class Produto{
         return preco;
     }
 
-    public void setPreco(String preco) {
+    public void setPreco(Double preco) {
         this.preco = preco;
     }
 }

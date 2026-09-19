@@ -14,15 +14,19 @@ public class Main {
                 String[] partes = linha.split(";");
                 int codigo = Integer.parseInt(partes[0]);
                 String descricao = partes[1];
-                double preco = Double.parseDouble(partes[3]);
-                listaProduto(new Produto(codigo,descricao,preco));
+                double preco = Double.parseDouble(partes[2]);
+                listaProduto.add(new Produto(codigo,descricao,preco));
 
             }
-            int opc=1;
-            while(opc!=0){
+            for(Produto p:listaProduto){
+                System.out.println(p.getCodigo()+" "+p.getDescricao()+ " "+ p.getPreco());
+            }
+            /*
+            int cod=1;
+            while(cod!=0){
                 System.out.println("----Produto----");
-                System.out.println("Codigo do Produto:");
-                int cod = sc.nextInt();
+                System.out.println("Codigo do Produto: digite 0 para sair");
+                cod = sc.nextInt();
                 boolean encontrado = false;
                 for(Produto p: listaProduto){
                     if(p.getCodigo() == cod){
@@ -39,16 +43,14 @@ public class Main {
                         qtd = sc.nextInt();
                     }
                     listaItem.add(new ItemCompra(cod,qtd));
-                    System.out.println();
-                    
                 }
-
             }
-            
-                                        
-        sc.close();    
+            Carrinho carrinho = new Carrinho(listaItem,10.0);
+            carrinho.mostrar();                            
+            sc.close();  */ 
+
         }catch (Exception e) {
-            System.out.println("Erro de leitura");
+            System.out.println(e.getMessage());
         }
     }
 
