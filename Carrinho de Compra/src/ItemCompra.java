@@ -1,12 +1,16 @@
 public class ItemCompra {
     private int codigo;
     private int quantidade;
+    private Produto produto;
 
-    public ItemCompra(int codigo, int quantidade) {
+    
+    public ItemCompra(int codigo, int quantidade, Produto produto) {
         this.codigo = codigo;
         this.quantidade = quantidade;
+        this.produto = produto;
     }
 
+    
     public int getCodigo() {
         return codigo;
     }
@@ -23,20 +27,25 @@ public class ItemCompra {
         this.quantidade = quantidade;
     }
 
-    public void obtersubtotal() {
-       double subtotal = getQuantidade() * getPreco();
-        return subtotal;
+    public Produto getProduto() {
+        return produto;
+    }
 
-    } 
-
-    public String mostrar() {
-        System.out.println("O produto" + get.descrição + "custa" + get.preco + ". Você está fazendo o pedido de " + quantidade + "produto(s) e o subtotal é de" + obtersubtotal());
-
+    public void setProduto(Produto produto) {
+        this.produto = produto;
     }
 
     
+    public double obterSubtotal() {
+        return quantidade * produto.getPreco();
+    }
 
     
-    
-
+    public void mostrar() {
+        System.out.printf("%s | R$ %.2f | %d | R$ %.2f\n", 
+            produto.getDescricao(), 
+            produto.getPreco(), 
+            quantidade, 
+            obterSubtotal());
+    }
 }
